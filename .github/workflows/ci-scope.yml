@@ -1,0 +1,46 @@
+name: CI - Project Scope Guard
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  scope-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (full history for diff)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine changed files
+        id: diff
+        run: |
+          git fetch origin "${{ github.base_ref }}" --depth=1
+          git diff --name-only "origin/${{ github.base_ref }}"...HEAD > changed_files.txt
+          echo "Changed files:"
+          cat changed_files.txt
+
+      - name: Check for cross-project changes
+        run: |
+          # If PR has label 'cross-project', allow multi-project changes.
+          LABELS='${{ toJson(github.event.pull_request.labels) }}'
+          echo "$LABELS" | grep -q '"name":"cross-project"' && \
+            echo "Label cross-project present; skipping scope guard." && exit 0
+
+          # Extract top-level project folder names under projects/<name>/
+          PROJECTS=$(cat changed_files.txt | \
+            grep -E '^projects/[^/]+/' | \
+            cut -d/ -f2 | sort -u | tr '\n' ' ')
+
+          COUNT=$(echo "$PROJECTS" | awk '{print NF}')
+
+          echo "Touched project folders: $PROJECTS"
+          echo "Count: $COUNT"
+
+          if [ "$COUNT" -gt 1 ]; then
+            echo "::error::PR touches multiple project folders under projects/. Add label 'cross-project' and use cross_project template, or split into separate PRs."
+            exit 1
+          fi
+
+          echo "Scope guard passed."

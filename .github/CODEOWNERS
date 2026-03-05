@@ -1,0 +1,53 @@
+# .github/CODEOWNERS
+# Format: <pattern> <owner1> <owner2>
+# Owners can be GitHub users like @username.
+#
+# NOTE:
+# - Use ONE of the "Brandon" handles below, depending on which GitHub identity
+#   is actually a collaborator/member in this repo.
+#   - For Microsoft EMU GitHub:        @brcampb_microsoft
+#   - For public GitHub (alt handle):  @Brandon-H-Campbell
+#   - (Linked account seen in email):  @azure-walker
+#
+# Found from your messages:
+#   - @brcampb_microsoft [1](https://outlook.office365.com/owa/?ItemID=AAMkAGU5MzE5YjJlLWEzOTctNGRkOC1hZWY1LWFjNDNjNzg3OWNhMwBGAAAAAAA7MzHWwwHARJKvKXU%2fSWwyBwCpML5SioqcSoaT5zKI4ihxAAAAAAEMAACpML5SioqcSoaT5zKI4ihxAAQx31AQAAA%3d&exvsurl=1&viewmodel=ReadMessageItem)
+#   - @Brandon-H-Campbell [2](https://outlook.office365.com/owa/?ItemID=AAMkAGU5MzE5YjJlLWEzOTctNGRkOC1hZWY1LWFjNDNjNzg3OWNhMwBGAAAAAAA7MzHWwwHARJKvKXU%2fSWwyBwCpML5SioqcSoaT5zKI4ihxAAAAAAEJAACpML5SioqcSoaT5zKI4ihxAAYvw9Q1AAA%3d&exvsurl=1&viewmodel=ReadMessageItem)
+#   - @azure-walker [3](https://outlook.office365.com/owa/?ItemID=AAMkAGU5MzE5YjJlLWEzOTctNGRkOC1hZWY1LWFjNDNjNzg3OWNhMwBGAAAAAAA7MzHWwwHARJKvKXU%2fSWwyBwCpML5SioqcSoaT5zKI4ihxAAAAAAEMAACpML5SioqcSoaT5zKI4ihxAAWVBUO9AAA%3d&exvsurl=1&viewmodel=ReadMessageItem)
+#
+# Haris handle found from a GitHub repo link in email:
+#   - @hariscats [4](https://outlook.office365.com/owa/?ItemID=AAMkAGU5MzE5YjJlLWEzOTctNGRkOC1hZWY1LWFjNDNjNzg3OWNhMwBGAAAAAAA7MzHWwwHARJKvKXU%2fSWwyBwCpML5SioqcSoaT5zKI4ihxAAAAAAEMAACpML5SioqcSoaT5zKI4ihxAAWzn5GKAAA%3d&exvsurl=1&viewmodel=ReadMessageItem)
+
+###############################################################################
+# 1) DEFAULT OWNERS (applies to everything unless overridden below)
+###############################################################################
+
+# Pick the correct Brandon handle for THIS repo and delete the other lines.
+* @brcampb_microsoft
+#* @Brandon-H-Campbell
+#* @azure-walker
+
+###############################################################################
+# 2) PROJECT FOLDER OWNERSHIP (one workspace per folder under /projects)
+###############################################################################
+
+/projects/git-essentials/ @brcampb_microsoft
+/projects/copilot/        @brcampb_microsoft
+/projects/data-factory/   @brcampb_microsoft
+/projects/rti/            @brcampb_microsoft @hariscats
+/projects/kusto-db/       @brcampb_microsoft
+
+###############################################################################
+# 3) OPTIONAL: SHARED / GOVERNANCE AREAS
+###############################################################################
+
+/.github/                 @brcampb_microsoft
+/docs/                    @brcampb_microsoft
+/scripts/                 @brcampb_microsoft
+
+###############################################################################
+# 4) OPTIONAL: PLACEHOLDERS (fill in once you collect real GitHub usernames)
+###############################################################################
+# /projects/data-factory/   @brcampb_microsoft @<data-factory-owner>
+# /projects/copilot/        @brcampb_microsoft @<copilot-owner>
+# /projects/kusto-db/       @brcampb_microsoft @<kusto-owner>
+# /projects/git-essentials/ @brcampb_microsoft @<git-essentials-owner>
