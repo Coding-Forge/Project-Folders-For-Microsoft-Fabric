@@ -1,0 +1,25 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Python / Node / misc
+__pycache__/
+*.pyc
+node_modules/
+
+# Power BI / Fabric local artifacts (starter)
+# Keep PBIP (text-based project) committed; avoid binary PBIX where possible
+*.pbix
+*.pbit
+
+# Local caches / temp
+*.tmp
+*.bak
+*.log
+
+# Secrets
+.env
+.env.*
